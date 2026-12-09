@@ -41,13 +41,17 @@ src="https://www.facebook.com/tr?id=1349266090702243&ev=PageView&noscript=1"/>
 </noscript>
 
 
-<!-- CALENDLY LEAD TRACKING -->
+<!-- BOOKING CTA TRACKING
+     Was fbq('track','Lead') on any click of a calendly.com link. With 7 CTAs
+     on this page that counted button clicks, not bookings, and inflated Lead.
+     The real conversion now fires as 'Schedule' on /book when Calendly
+     confirms the booking. This is the top of that funnel only. -->
 <script>
 document.addEventListener('click', function(e) {
-  const calendlyLink = e.target.closest('a[href*="calendly.com"]');
+  const bookLink = e.target.closest('a[href="/book"]');
 
-  if (calendlyLink && typeof fbq === 'function') {
-    fbq('track', 'Lead');
+  if (bookLink && typeof fbq === 'function') {
+    fbq('trackCustom', 'BookingClicked');
   }
 });
 </script>
@@ -74,7 +78,7 @@ document.addEventListener('click', function(e) {
   <div style="border-bottom:1px solid rgba(255,255,255,0.07);padding:0.9rem 24px;">
     <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
       <div style="font-family:'Bodoni Moda',serif;font-weight:600;font-size:1.15rem;letter-spacing:0.01em;">Axis<span style="color:#C6A15A;"> Growth Systems</span></div>
-      <div class="axis-topbar-contact" style="font-family:'Archivo',sans-serif;font-size:0.85rem;color:#A5A199;">Questions? <a href="mailto:hello@axisgrowthsystems.com">swapnil@axisgrowthsystems.com</a> &nbsp;·&nbsp; Book: <a href="https://calendly.com/axisgrowthsystems/new-meeting" target="_blank" rel="noopener">free audit</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></div>
+      <div class="axis-topbar-contact" style="font-family:'Archivo',sans-serif;font-size:0.85rem;color:#A5A199;">Questions? <a href="mailto:hello@axisgrowthsystems.com">swapnil@axisgrowthsystems.com</a> &nbsp;·&nbsp; Book: <a href="/book">free audit</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></div>
     </div>
   </div>
 
@@ -103,7 +107,7 @@ document.addEventListener('click', function(e) {
       </div>
 
       <div data-reveal="" style="margin-top:2rem;">
-        <a href="https://calendly.com/axisgrowthsystems/new-meeting" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);letter-spacing:0.005em;padding:1.15rem 2.6rem;border-radius:10px;text-decoration:none;box-shadow:0 16px 46px -12px rgba(198,161,90,0.6);transition:transform .25s ease,box-shadow .25s ease;" style-hover="transform:translateY(-2px);box-shadow:0 22px 56px -12px rgba(198,161,90,0.75);">Book Your Free Audit<span style="font-size:1.05em;transform:translateY(-1px);">→</span></a>
+        <a href="/book" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);letter-spacing:0.005em;padding:1.15rem 2.6rem;border-radius:10px;text-decoration:none;box-shadow:0 16px 46px -12px rgba(198,161,90,0.6);transition:transform .25s ease,box-shadow .25s ease;" style-hover="transform:translateY(-2px);box-shadow:0 22px 56px -12px rgba(198,161,90,0.75);">Book Your Free Audit<span style="font-size:1.05em;transform:translateY(-1px);">→</span></a>
         <div style="font-family:'Archivo',sans-serif;font-size:0.9rem;color:#8C887F;margin-top:0.9rem;">Free audit · no commitment · we'll tell you if your niche is still open.</div>
       </div>
     </div>
@@ -157,7 +161,7 @@ document.addEventListener('click', function(e) {
           </div>
           <div style="display:inline-block;margin-top:1.3rem;font-family:'Archivo',sans-serif;font-weight:600;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:#C6A15A;border:1px solid rgba(198,161,90,0.4);border-radius:999px;padding:0.4rem 0.9rem;">Full management · exclusivity included</div>
           <div style="font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(1.5rem,3vw,2rem);line-height:1.1;margin-top:1rem;text-wrap:balance;">Your niche. Your calls. <span style="color:#C6A15A;">Nobody else's.</span></div>
-          <a href="https://calendly.com/axisgrowthsystems/new-meeting" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:0.55rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.08rem;padding:1.05rem 1.4rem;border-radius:10px;text-decoration:none;margin-top:1.3rem;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit →</a>
+          <a href="/book" style="display:flex;align-items:center;justify-content:center;gap:0.55rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.08rem;padding:1.05rem 1.4rem;border-radius:10px;text-decoration:none;margin-top:1.3rem;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit →</a>
           <div style="display:flex;align-items:center;gap:0.6rem;justify-content:center;font-family:'Archivo',sans-serif;font-size:0.86rem;color:#A5A199;margin-top:0.95rem;"><span style="color:#C6A15A;">🛡</span> First booked call in 15 days — or we work free until you get one.</div>
           <div style="margin-top:1.4rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:1.2rem;display:flex;flex-direction:column;gap:0.7rem;">
             <sc-for list="{{ cardChecklist }}" as="c" hint-placeholder-count="5">
@@ -241,7 +245,7 @@ document.addEventListener('click', function(e) {
         </sc-for>
       </div>
       <div data-reveal="" style="margin-top:2.6rem;">
-        <a href="https://calendly.com/axisgrowthsystems/new-meeting" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.02rem;padding:1.05rem 2.1rem;border-radius:10px;text-decoration:none;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit<span style="font-size:1.1rem;transform:translateY(-1px);">→</span></a>
+        <a href="/book" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.02rem;padding:1.05rem 2.1rem;border-radius:10px;text-decoration:none;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit<span style="font-size:1.1rem;transform:translateY(-1px);">→</span></a>
       </div>
       <div data-reveal="" style="margin-top:clamp(40px,5vh,60px);border-top:1px solid rgba(255,255,255,0.08);padding-top:1.8rem;">
         <div style="font-family:'Archivo',sans-serif;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:#8C887F;font-weight:500;">Who this isn't for</div>
@@ -358,7 +362,7 @@ document.addEventListener('click', function(e) {
         </sc-for>
       </div>
       <div data-reveal="" style="margin-top:2.6rem;">
-        <a href="https://calendly.com/axisgrowthsystems/new-meeting" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.02rem;padding:1.05rem 2.1rem;border-radius:10px;text-decoration:none;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit<span style="font-size:1.1rem;transform:translateY(-1px);">→</span></a>
+        <a href="/book" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.02rem;padding:1.05rem 2.1rem;border-radius:10px;text-decoration:none;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit<span style="font-size:1.1rem;transform:translateY(-1px);">→</span></a>
       </div>
     </div>
   </section>
@@ -371,7 +375,7 @@ document.addEventListener('click', function(e) {
       <h2 data-reveal="" style="font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.06;letter-spacing:-0.015em;margin:1.3rem auto 0;max-width:18ch;text-wrap:balance;">Once your niche is claimed, it's closed.</h2>
       <p data-reveal="" style="font-family:'Archivo',sans-serif;font-weight:300;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.6;color:#B9B5AC;margin:1.6rem auto 0;max-width:54ch;">One coach per niche, per market. When someone in your space signs, the door shuts&nbsp; for everyone else in it, competitors included. The only question is whether it's you or them.</p>
       <div data-reveal="" style="margin-top:2.4rem;">
-        <a href="https://calendly.com/axisgrowthsystems/new-meeting" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.08rem;padding:1.15rem 2.4rem;border-radius:10px;text-decoration:none;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit<span style="font-size:1.15rem;transform:translateY(-1px);">→</span></a>
+        <a href="/book" style="display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.08rem;padding:1.15rem 2.4rem;border-radius:10px;text-decoration:none;box-shadow:0 14px 40px -12px rgba(198,161,90,0.55);transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Book Your Free Audit<span style="font-size:1.15rem;transform:translateY(-1px);">→</span></a>
       </div>
       <div data-reveal="" style="font-family:'Archivo',sans-serif;font-size:0.9rem;color:#77746D;margin-top:1.4rem;">Free audit · No commitment · We'll tell you if your niche is still open.</div>
     </div>
@@ -484,7 +488,7 @@ document.addEventListener('click', function(e) {
           <div class="axis-sticky-sub" style="font-family:'Archivo',sans-serif;font-size:0.82rem;color:#A5A199;">One coach per niche · 3 open · free audit, no commitment</div>
         </div>
       </div>
-      <a href="https://calendly.com/axisgrowthsystems/new-meeting" target="_blank" rel="noopener" style="flex:0 0 auto;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:0.95rem;padding:0.8rem 1.5rem;border-radius:8px;text-decoration:none;white-space:nowrap;">Book Free Audit →</a>
+      <a href="/book" style="flex:0 0 auto;background:linear-gradient(180deg,#D9BA7B,#C6A15A);color:#141414;font-family:'Archivo',sans-serif;font-weight:700;font-size:0.95rem;padding:0.8rem 1.5rem;border-radius:8px;text-decoration:none;white-space:nowrap;">Book Free Audit →</a>
     </div>
   </div>
   </sc-if>
