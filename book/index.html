@@ -35,8 +35,12 @@ body{margin:0;background:#0F0F10;color:#F2EFE9;font-family:'Archivo',sans-serif;
 a{color:#C6A15A;text-decoration:none;}
 a:hover{color:#D9BA7B;}
 ::selection{background:#C6A15A;color:#141414;}
-/* Height must be inline on the widget div itself (see below), not set here:
-   widget.js writes its own inline styles and a stylesheet rule loses to them. */
+/* !important is deliberate. widget.js writes inline styles onto this element,
+   and with data-resize on it measured the frame as 0 and collapsed it after
+   load. data-resize is now off and the height is pinned here so nothing
+   downstream can zero it out. */
+.calendly-inline-widget{min-width:320px;height:700px !important;}
+@media (max-width:860px){ .calendly-inline-widget{height:1040px !important;} }
 </style>
 </head>
 <body>
@@ -61,7 +65,6 @@ a:hover{color:#D9BA7B;}
            a bare iframe does not emit the postMessage events this page listens for. -->
       <div class="calendly-inline-widget"
            data-url="https://calendly.com/axisgrowthsystems/new-meeting?hide_gdpr_banner=1"
-           data-resize="true"
            style="min-width:320px;height:700px;"></div>
     </div>
 
