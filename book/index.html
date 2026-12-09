@@ -35,8 +35,8 @@ body{margin:0;background:#0F0F10;color:#F2EFE9;font-family:'Archivo',sans-serif;
 a{color:#C6A15A;text-decoration:none;}
 a:hover{color:#D9BA7B;}
 ::selection{background:#C6A15A;color:#141414;}
-.calendly-inline-widget{min-width:320px;height:760px;}
-@media (max-width:760px){ .calendly-inline-widget{height:1040px;} }
+/* Height must be inline on the widget div itself (see below), not set here:
+   widget.js writes its own inline styles and a stylesheet rule loses to them. */
 </style>
 </head>
 <body>
@@ -61,7 +61,8 @@ a:hover{color:#D9BA7B;}
            a bare iframe does not emit the postMessage events this page listens for. -->
       <div class="calendly-inline-widget"
            data-url="https://calendly.com/axisgrowthsystems/new-meeting?hide_gdpr_banner=1"
-           data-resize="true"></div>
+           data-resize="true"
+           style="min-width:320px;height:700px;"></div>
     </div>
 
     <p style="font-family:'Archivo',sans-serif;font-size:0.88rem;color:#77746D;text-align:center;margin:1.6rem auto 0;max-width:52ch;">Having trouble with the scheduler? Email <a href="mailto:swapnil@axisgrowthsystems.com">swapnil@axisgrowthsystems.com</a> and we'll sort out a time.</p>
