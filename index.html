@@ -86,6 +86,12 @@ document.addEventListener('click', function(e) {
      element reference that the x-dc runtime could invalidate on re-render. -->
 <script>
 (function () {
+  // The x-dc runtime re-injects helmet scripts when it renders, so this ran
+  // twice: one tap hit the handler twice, playing then immediately pausing,
+  // which is the AbortError "play() interrupted by a call to pause()".
+  if (window.__axisVslReady) { return; }
+  window.__axisVslReady = true;
+
   function btn() { return document.getElementById('axis-vsl-play'); }
 
   document.addEventListener('click', function (e) {
@@ -94,7 +100,12 @@ document.addEventListener('click', function(e) {
     if (!frame) return;
     var v = frame.querySelector('video');
     if (!v) return;
-    if (v.paused) { v.play(); } else { v.pause(); }
+    if (v.paused) {
+      var started = v.play();
+      if (started && started.catch) { started.catch(function () {}); }
+    } else {
+      v.pause();
+    }
   });
 
   document.addEventListener('play', function (e) {
