@@ -35,8 +35,15 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 
-fbq('init', '1349266090702243');
-fbq('track', 'PageView');
+// The x-dc runtime re-injects helmet scripts when it renders, so this block
+// ran twice and Meta logged "Duplicate Pixel ID". The snippet's own
+// if(f.fbq)return guard only stops fbevents.js loading twice; init and track
+// sit outside it and ran again.
+if (!window.__axisPixelReady) {
+  window.__axisPixelReady = true;
+  fbq('init', '1349266090702243');
+  fbq('track', 'PageView');
+}
 </script>
 
 <noscript>
