@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet">
 
+<!-- Calendly is what gates this page, so warm its two hosts before anything
+     asks for them: widget.js comes from assets.calendly.com, and widget.js
+     then opens an iframe to calendly.com. Without these, each host costs a
+     fresh DNS + TLS round trip, one after the other, on a cold mobile
+     connection. The preload starts the widget.js download during head parse;
+     the script tag itself stays at the foot of the body, where widget.js
+     expects the embed div to already exist. -->
+<link rel="preconnect" href="https://assets.calendly.com" crossorigin>
+<link rel="preconnect" href="https://calendly.com" crossorigin>
+<link rel="preload" as="script" href="https://assets.calendly.com/assets/external/widget.js">
+
 <!-- META PIXEL -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -41,6 +52,21 @@ a:hover{color:#D9BA7B;}
    downstream can zero it out. */
 .calendly-inline-widget{min-width:320px;height:700px !important;}
 @media (max-width:860px){ .calendly-inline-widget{height:1040px !important;} }
+
+/* The embed box is a fixed 700px (1040px on mobile) of white while widget.js
+   and then the calendly.com iframe load, which on a phone is well over a
+   screen of blank nothing and reads as a broken page. The placeholder sits
+   underneath it; Calendly's iframe is opaque, so it simply covers this when
+   it paints. The script below also hides it on Calendly's first postMessage,
+   which covers the case where the iframe is not fully opaque. Either path
+   alone is enough. */
+.cal-frame{position:relative;}
+.calendly-inline-widget{position:relative;z-index:1;}
+#cal-loading{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.9rem;background:#FFFFFF;}
+#cal-loading .spin{width:28px;height:28px;border:2px solid rgba(15,15,16,0.12);border-top-color:#C6A15A;border-radius:50%;animation:cal-spin 0.8s linear infinite;}
+#cal-loading .msg{font-family:'Archivo',sans-serif;font-size:0.9rem;color:#77746D;}
+@keyframes cal-spin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){ #cal-loading .spin{animation:none;} }
 </style>
 </head>
 <body>
@@ -60,7 +86,11 @@ a:hover{color:#D9BA7B;}
       <p style="font-family:'Archivo',sans-serif;font-weight:300;font-size:clamp(1.02rem,2vw,1.2rem);line-height:1.55;color:#B9B5AC;margin:1.2rem auto 0;max-width:46ch;">No commitment. We'll look at your current pipeline and tell you straight whether your niche is still open.</p>
     </div>
 
-    <div style="max-width:1080px;margin:clamp(32px,4vh,48px) auto 0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);box-shadow:0 40px 90px -34px rgba(0,0,0,0.85);background:#FFFFFF;">
+    <div class="cal-frame" style="max-width:1080px;margin:clamp(32px,4vh,48px) auto 0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);box-shadow:0 40px 90px -34px rgba(0,0,0,0.85);background:#FFFFFF;">
+      <div id="cal-loading" aria-hidden="true">
+        <div class="spin"></div>
+        <div class="msg">Loading the calendar…</div>
+      </div>
       <!-- Calendly inline embed. Must be the widget.js embed, NOT a bare iframe:
            a bare iframe does not emit the postMessage events this page listens for. -->
       <div class="calendly-inline-widget"
@@ -104,6 +134,13 @@ a:hover{color:#D9BA7B;}
 
   window.addEventListener("message", function (e) {
     if (!isCalendlyEvent(e)) return;
+
+    // Calendly's first message (profile_page_viewed / event_type_viewed) means
+    // the scheduler is up, so drop the loading placeholder. Deliberately above
+    // the fbq guard: if the pixel is blocked, this must still run.
+    var ph = document.getElementById("cal-loading");
+    if (ph) { ph.style.display = "none"; }
+
     if (typeof fbq !== "function") return;
 
     if (e.data.event === "calendly.date_and_time_selected" && !started) {
