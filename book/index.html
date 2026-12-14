@@ -126,7 +126,8 @@ a:hover{color:#D9BA7B;}
      Calendly's embed posts events to the parent window. Available on all
      plans; no paid "redirect to an external site" needed.
        calendly.date_and_time_selected -> BookingStarted (custom, mid-funnel)
-       calendly.event_scheduled        -> Schedule (standard, the real conversion) -->
+       calendly.event_scheduled        -> Schedule (standard, the real conversion)
+                                       -> then redirect to /thank-you -->
 <script>
 (function () {
   var scheduled = false, started = false;
@@ -146,17 +147,25 @@ a:hover{color:#D9BA7B;}
     var ph = document.getElementById("cal-loading");
     if (ph) { ph.style.display = "none"; }
 
-    if (typeof fbq !== "function") return;
-
+    // fbq is now guarded per call rather than with one early return. The
+    // return used to sit here, which meant a blocked pixel also skipped the
+    // redirect below: someone on an ad blocker would book and never reach the
+    // thank-you page. The events themselves fire exactly as before.
     if (e.data.event === "calendly.date_and_time_selected" && !started) {
       started = true;
-      fbq("trackCustom", "BookingStarted");
+      if (typeof fbq === "function") fbq("trackCustom", "BookingStarted");
     }
 
     // Guarded: a repeated postMessage must not double-count the conversion.
     if (e.data.event === "calendly.event_scheduled" && !scheduled) {
       scheduled = true;
-      fbq("track", "Schedule");
+      if (typeof fbq === "function") fbq("track", "Schedule");
+
+      // Calendly has no free redirect, so we do it ourselves. The short delay
+      // lets the pixel request leave the browser first: navigating straight
+      // away can cancel it in flight and lose the conversion. /thank-you
+      // fires PageView only, so Schedule is still counted exactly once.
+      setTimeout(function () { window.location.href = "/thank-you"; }, 800);
     }
   });
 })();
