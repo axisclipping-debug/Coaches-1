@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- MICROSOFT CLARITY — session recordings and heatmaps.
+     Deliberately in the real document head, not in the helmet block. The
+     x-dc runtime re-injects everything in that block on each render, which
+     is what made the Meta pixel initialise twice and the VSL listener
+     register twice. Nothing up here is re-injected, so Clarity loads exactly
+     once and needs no guard. Project ztlh0li8md. -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ztlh0li8md");
+</script>
+
 <template id="__bundler_thumbnail">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <rect width="512" height="512" fill="#0F0F10"/>
